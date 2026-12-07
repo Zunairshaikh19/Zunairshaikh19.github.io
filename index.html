@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zunair Imran | Flutter Developer</title>
+<meta name="description" content="Zunair Imran, Flutter developer with 5+ years building mobile banking, FinTech and AI apps. DIB alt, GO Money and open-source Flutter projects.">
+<meta property="og:title" content="Zunair Imran | Flutter Developer">
+<meta property="og:description" content="Mobile banking, FinTech and AI apps built with Flutter.">
+<meta property="og:image" content="assets/shots/retail-1.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235b8cff'/><text x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>ZI</text></svg>">
+<style>
+:root{--bg:#0b0f1a;--bg2:#111726;--card:#151c2e;--line:#232c44;--text:#e8ecf6;--muted:#9aa5bf;--accent:#5b8cff;--accent2:#33d6a6;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,15,26,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:18px}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;transition:.2s}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:#4a7af0}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
+header.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+header.hero:before{content:"";position:absolute;inset:-200px -100px auto auto;width:600px;height:600px;background:radial-gradient(circle,rgba(91,140,255,.25),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent2);background:rgba(51,214,166,.1);border:1px solid rgba(51,214,166,.25);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;margin:22px 0 30px;max-width:580px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:36px;margin-top:40px;flex-wrap:wrap}
+.stats b{display:block;font-size:28px;letter-spacing:-.02em}
+.stats span{color:var(--muted);font-size:13px}
+.phones{position:relative;height:460px}
+.phones img{position:absolute;width:200px;border-radius:26px;border:6px solid #1d2438;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.phones img:nth-child(1){left:0;top:40px;transform:rotate(-7deg)}
+.phones img:nth-child(2){left:110px;top:0;z-index:2}
+.phones img:nth-child(3){left:220px;top:40px;transform:rotate(7deg)}
+section{padding:84px 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.03em;line-height:1.15;margin-bottom:14px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:44px}
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.about-grid p{color:var(--muted);margin-bottom:14px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts div:last-child{border:0}
+.facts span{color:var(--muted)}
+.timeline{display:grid;gap:22px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.job-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.job h3{font-size:20px;letter-spacing:-.01em}
+.job .co{color:var(--accent)}
+.job .when{color:var(--muted);font-size:14px;white-space:nowrap}
+.job ul{list-style:none;color:var(--muted);font-size:15px}
+.job li{padding-left:18px;position:relative;margin:6px 0}
+.job li:before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.live-apps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 8px}
+.live{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.live h4{font-size:17px;margin-bottom:4px}
+.live .tag{font-size:12px;color:var(--accent2);font-weight:600}
+.live p{color:var(--muted);font-size:14px;margin:8px 0 14px}
+.live .stores{display:flex;gap:8px;flex-wrap:wrap}
+.store{display:inline-flex;align-items:center;gap:8px;background:#000;border:1px solid #333;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600}
+.store:hover{border-color:var(--accent)}
+.store svg{width:16px;height:16px;fill:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.filters button.on,.filters button:hover{border-color:var(--accent);color:var(--text);background:rgba(91,140,255,.12)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.proj:hover{transform:translateY(-4px);border-color:#34406a}
+.proj.wide{grid-column:span 2}
+.shots{display:flex;gap:12px;padding:22px 22px 0;background:linear-gradient(180deg,#1a2240,var(--card));justify-content:center;height:300px;overflow:hidden}
+.shots img{width:31%;max-width:150px;border-radius:16px 16px 0 0;border:4px solid #232b45;border-bottom:0;object-fit:cover;object-position:top;align-self:flex-end;height:100%;cursor:zoom-in}
+.shots img:nth-child(2){height:108%}
+.proj.wide .shots{height:340px}
+.proj.wide .shots img.desk{width:auto;max-width:none;flex:1.6;border-radius:12px 12px 0 0;object-fit:cover;object-position:left top}
+.pbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pbody h3{font-size:20px;letter-spacing:-.01em}
+.pbody p{color:var(--muted);font-size:15px;flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{font-size:12px;color:#c8d2ec;background:#1d2540;border:1px solid #2a3456;padding:3px 10px;border-radius:999px}
+.pfoot{display:flex;gap:8px;margin-top:6px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.skill h4{font-size:15px;margin-bottom:12px}
+.skill .chips span{font-size:13px}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.edu div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.edu b{display:block;margin-bottom:4px}
+.edu span{color:var(--muted);font-size:14px}
+.contact{text-align:center}
+.contact .sub{margin:0 auto 32px}
+.contact .cta{justify-content:center}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:24px}
+.lb.on{display:flex}
+.lb img{max-height:92vh;max-width:92vw;border-radius:18px}
+@media (max-width:900px){
+ .hero-grid,.about-grid{grid-template-columns:1fr}
+ .phones{height:380px;max-width:400px;margin:0 auto;width:100%}
+ .phones img{width:160px}.phones img:nth-child(2){left:90px}.phones img:nth-child(3){left:180px}
+ .projects{grid-template-columns:1fr}.proj.wide{grid-column:auto}
+ .proj.wide .shots img.desk{display:none}
+ .skills,.edu{grid-template-columns:1fr 1fr}
+ .live-apps{grid-template-columns:1fr}
+ .links{display:none}
+}
+@media (max-width:560px){.skills,.edu{grid-template-columns:1fr}.shots{height:240px}.proj.wide .shots{height:240px}header.hero{padding-top:56px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a href="#" class="logo">Zunair<span>.</span></a>
+ <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+ <a class="btn primary sm" href="assets/Zunair_Imran_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+ <div>
+  <div class="pill"><i></i> Open to Flutter roles and freelance work</div>
+  <h1>Hi, I'm Zunair.<br>I build <span class="grad">Flutter apps</span> for banking, FinTech and AI.</h1>
+  <p class="lead">Flutter developer with 5+ years of experience shipping Android and iOS apps, including the DIB alt mobile banking app for Dubai Islamic Bank and the GO Money financing app in Saudi Arabia.</p>
+  <div class="cta">
+   <a class="btn primary" href="#projects">View my work</a>
+   <a class="btn ghost" href="https://github.com/Zunairshaikh19" target="_blank" rel="noopener">GitHub</a>
+   <a class="btn ghost" href="https://linkedin.com/in/zunair-imran-897580140" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="stats">
+   <div><b>5+ yrs</b><span>Mobile development</span></div>
+   <div><b>1M+</b><span>Downloads on DIB alt</span></div>
+   <div><b>9</b><span>Open-source apps</span></div>
+  </div>
+ </div>
+ <div class="phones">
+  <img src="assets/shots/retail-1.webp" alt="Retail Banking app dashboard">
+  <img src="assets/shots/novabank-1.webp" alt="Nova Bank home screen">
+  <img src="assets/shots/coinpulse-1.webp" alt="CoinPulse markets screen">
+ </div>
+</div></header>
+
+<section id="about"><div class="wrap about-grid">
+ <div>
+  <div class="eyebrow">About</div>
+  <h2>Secure, polished mobile apps that real customers use every day.</h2>
+  <p>I'm a Senior Software Engineer at Xpert Digital in Karachi, working on enterprise digital banking platforms for banks in the UAE and Saudi Arabia. Day to day that means transfers, payments, onboarding and card features, plus the security work around them: biometrics, device lock, secure sessions and SSL pinning.</p>
+  <p>I build with Flutter and Dart using Clean Architecture, with BLoC, Riverpod or Provider for state. I also work as a freelance Flutter and AI developer, building apps on top of the OpenAI API such as chatbots and document analysis tools.</p>
+ </div>
+ <div class="facts">
+  <div><span>Based in</span><b>Karachi, Pakistan</b></div>
+  <div><span>Current role</span><b>Senior Software Engineer</b></div>
+  <div><span>Company</span><b>Xpert Digital</b></div>
+  <div><span>Focus</span><b>Flutter, FinTech, AI</b></div>
+  <div><span>Languages</span><b>English, Urdu</b></div>
+  <div><span>Degree</span><b>BS Computer Science</b></div>
+ </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+ <div class="eyebrow">Experience</div>
+ <h2>Where I've worked</h2>
+ <p class="sub">From production banking apps with a million downloads to AI tools for international clients.</p>
+ <div class="timeline">
+  <div class="job">
+   <div class="job-head"><h3>Senior Software Engineer <span class="co">· Xpert Digital PVT LTD</span></h3><span class="when">June 2022 – Present · Karachi</span></div>
+   <div class="live-apps">
+    <div class="live">
+     <span class="tag">Dubai Islamic Bank · UAE</span>
+     <h4>DIB alt</h4>
+     <p>Sharia-compliant mobile banking app with 135+ services, 1M+ Google Play downloads and a 4.5 rating. Accounts, cards, instant transfers, bill payments, cardless ATM withdrawal and online account opening.</p>
+     <div class="stores">
+      <a class="store" href="https://apps.apple.com/pk/app/dib-alt-mobile-banking-app/id739758144" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>App Store</a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.dib.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2L13.5 12 3.6 1.8zm10.9 11.2 2.9 2.9-11.6 6.6 8.7-9.5zm0-2 -8.7-9.5 11.6 6.6-2.9 2.9zm3.9-1.7 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3.2-2.7 3.2-2.6z"/></svg>Google Play</a>
+     </div>
+    </div>
+    <div class="live">
+     <span class="tag">Saudi Arabia</span>
+     <h4>GO Money</h4>
+     <p>Shariah-compliant digital personal financing (up to SAR 50,000). Identity verification, eligibility checks, credit-based offers, repayment schedules, installments and request tracking.</p>
+     <div class="stores">
+      <a class="store" href="https://apps.apple.com/sa/app/go-money/id6753914461" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>App Store</a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.gomoney.origination" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2L13.5 12 3.6 1.8zm10.9 11.2 2.9 2.9-11.6 6.6 8.7-9.5zm0-2 -8.7-9.5 11.6 6.6-2.9 2.9zm3.9-1.7 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-3.2-2.7 3.2-2.6z"/></svg>Google Play</a>
+     </div>
+    </div>
+   </div>
+   <ul>
+    <li>Lead end-to-end feature delivery on Temenos Quantum/Kony, DBX and Infinity banking platforms.</li>
+    <li>Integrate payment gateways, REST APIs and native functionality; implement biometrics, device lock and secure session controls.</li>
+    <li>Build Java microservices, tune MySQL stored procedures, and mentor juniors through code reviews.</li>
+   </ul>
+  </div>
+  <div class="job">
+   <div class="job-head"><h3>Freelance Flutter &amp; AI Developer <span class="co">· Fiverr</span></h3><span class="when">2024 – Present · Remote</span></div>
+   <ul>
+    <li>Deliver AI-powered Flutter apps for international clients using the OpenAI API.</li>
+    <li>Built AI chatbot apps and an AI construction-document analysis app for data extraction.</li>
+    <li>Own projects end to end: requirements, architecture, Firebase setup and client communication.</li>
+   </ul>
+  </div>
+  <div class="job">
+   <div class="job-head"><h3>Flutter Developer <span class="co">· Digiventic Systems</span></h3><span class="when">Jan 2021 – May 2022 · Hyderabad</span></div>
+   <ul>
+    <li>Built production Android and iOS apps from scratch with Flutter and Clean Architecture.</li>
+    <li>Built an external verification mobile app for Faysal Bank.</li>
+    <li>Integrated REST, GraphQL, WebSockets, OAuth, Firebase and offline storage; released to Play Store and App Store.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+ <div class="eyebrow">Projects</div>
+ <h2>Open-source Flutter apps</h2>
+ <p class="sub">Each one has full source code, screenshots and a README on GitHub. Tap any screenshot to enlarge it.</p>
+ <div class="filters">
+  <button class="on" data-f="all">All</button><button data-f="banking">Banking</button><button data-f="fintech">Personal finance</button><button data-f="ai">AI</button>
+ </div>
+ <div class="projects">
+
+  <article class="proj wide" data-c="ai">
+   <div class="shots"><img src="assets/shots/zunoai-1.webp" alt="Zuno AI home"><img src="assets/shots/zunoai-2.webp" alt="Zuno AI detail"><img class="desk" src="assets/shots/zunoadmin.webp" alt="Zuno AI Admin dashboard"></div>
+   <div class="pbody"><h3>Zuno AI + Zuno AI Admin</h3>
+    <p>An AI mobile app with Firebase authentication and Supabase storage, plus a Flutter Web admin panel to manage users, prompts and content.</p>
+    <div class="chips"><span>Flutter</span><span>Riverpod</span><span>Firebase</span><span>Supabase</span><span>Flutter Web</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/zunoai" target="_blank" rel="noopener">App code</a><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/zunoai_admin" target="_blank" rel="noopener">Admin code</a></div>
+   </div>
+  </article>
+
+  <article class="proj wide" data-c="banking">
+   <div class="shots"><img src="assets/shots/retail-1.webp" alt="Zenith dashboard"><img src="assets/shots/retail-2.webp" alt="Arabic RTL screen"><img src="assets/shots/retail-3.webp" alt="Harbor brand dashboard"></div>
+   <div class="pbody"><h3>Retail Banking App (White-Label)</h3>
+    <p>One codebase shipping two bank brands (PKR and AED) in English, Urdu and Arabic with full RTL. Accounts, transfers, cards and bill payments, served by an in-app mock server behind Dio, with a written system design.</p>
+    <div class="chips"><span>Flutter</span><span>BLoC</span><span>Clean Architecture</span><span>Dio</span><span>RTL</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/retail-banking-flutter" target="_blank" rel="noopener">View code</a></div>
+   </div>
+  </article>
+
+  <article class="proj" data-c="banking">
+   <div class="shots"><img src="assets/shots/novabank-1.webp" alt="Nova Bank home"><img src="assets/shots/novabank-2.webp" alt="Nova Bank insights dark"><img src="assets/shots/novabank-3.webp" alt="Nova Bank cards"></div>
+   <div class="pbody"><h3>Nova Bank: Neo-Bank Dashboard</h3>
+    <p>Balances, cards, spending analytics charts and transaction history, in light and dark themes.</p>
+    <div class="chips"><span>Flutter</span><span>Provider</span><span>fl_chart</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/neo-bank-dashboard" target="_blank" rel="noopener">View code</a></div>
+   </div>
+  </article>
+
+  <article class="proj" data-c="fintech">
+   <div class="shots"><img src="assets/shots/novawallet-1.webp" alt="Nova Wallet home"><img src="assets/shots/novawallet-2.webp" alt="Nova Wallet send amount"><img src="assets/shots/novawallet-3.webp" alt="Nova Wallet QR"></div>
+   <div class="pbody"><h3>Nova Wallet: Digital Wallet</h3>
+    <p>Send and receive money, QR scan-to-pay, top-ups and transaction history.</p>
+    <div class="chips"><span>Flutter</span><span>Provider</span><span>QR</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/nova-wallet-flutter" target="_blank" rel="noopener">View code</a></div>
+   </div>
+  </article>
+
+  <article class="proj" data-c="fintech">
+   <div class="shots"><img src="assets/shots/coinpulse-1.webp" alt="CoinPulse markets"><img src="assets/shots/coinpulse-2.webp" alt="CoinPulse coin detail"><img src="assets/shots/coinpulse-3.webp" alt="CoinPulse portfolio"></div>
+   <div class="pbody"><h3>CoinPulse: Crypto Tracker</h3>
+    <p>Crypto market tracker with price charts, a buy sheet and a portfolio profit and loss view.</p>
+    <div class="chips"><span>Flutter</span><span>Provider</span><span>fl_chart</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/coinpulse" target="_blank" rel="noopener">View code</a></div>
+   </div>
+  </article>
+
+  <article class="proj" data-c="fintech">
+   <div class="shots"><img src="assets/shots/splitly-1.webp" alt="Splitly group"><img src="assets/shots/splitly-2.webp" alt="Splitly settle up"><img src="assets/shots/splitly-3.webp" alt="Splitly dark mode"></div>
+   <div class="pbody"><h3>Splitly: Bill Splitter</h3>
+    <p>Group expenses with equal, exact and percentage splits, simplified settle-up, activity feed and dark mode.</p>
+    <div class="chips"><span>Flutter</span><span>Provider</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/splitly-flutter" target="_blank" rel="noopener">View code</a></div>
+   </div>
+  </article>
+
+  <article class="proj" data-c="fintech">
+   <div class="shots"><img src="assets/shots/savvy-1.webp" alt="Savvy Goals home"><img src="assets/shots/savvy-2.webp" alt="Savvy Goals detail"><img src="assets/shots/savvy-3.webp" alt="Savvy Goals celebration"></div>
+   <div class="pbody"><h3>Savvy Goals: Savings Goals</h3>
+    <p>Savings goal tracker with progress visuals, deposits, round-ups and milestone celebrations.</p>
+    <div class="chips"><span>Flutter</span><span>Riverpod</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/savvy-goals" target="_blank" rel="noopener">View code</a></div>
+   </div>
+  </article>
+
+  <article class="proj" data-c="fintech">
+   <div class="shots"><img src="assets/shots/expense-1.webp" alt="Expense Tracker home"><img src="assets/shots/expense-2.webp" alt="Expense Tracker transactions"><img src="assets/shots/expense-3.webp" alt="Expense Tracker budgets"></div>
+   <div class="pbody"><h3>Expense Tracker</h3>
+    <p>Personal expense tracker with categories, monthly budgets and spending charts, covered by widget tests.</p>
+    <div class="chips"><span>Flutter</span><span>Provider</span><span>fl_chart</span><span>Tests</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/flutter-expense-tracker" target="_blank" rel="noopener">View code</a></div>
+   </div>
+  </article>
+
+ </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <div class="eyebrow">Skills</div>
+ <h2>Tools I work with</h2>
+ <p class="sub">The stack behind the apps above.</p>
+ <div class="skills">
+  <div class="skill"><h4>Flutter &amp; Dart</h4><div class="chips"><span>Custom widgets</span><span>Slivers</span><span>Animations</span><span>Streams</span><span>Isolates</span><span>Flutter Web</span></div></div>
+  <div class="skill"><h4>State &amp; Architecture</h4><div class="chips"><span>BLoC/Cubit</span><span>Riverpod</span><span>Provider</span><span>GetX</span><span>MVVM</span><span>Clean Architecture</span></div></div>
+  <div class="skill"><h4>APIs &amp; Backend</h4><div class="chips"><span>REST</span><span>Dio</span><span>GraphQL</span><span>WebSockets</span><span>Firebase</span><span>Supabase</span></div></div>
+  <div class="skill"><h4>FinTech &amp; Security</h4><div class="chips"><span>Payment gateways</span><span>KYC/eKYC</span><span>Biometrics</span><span>SSL pinning</span><span>JWT</span><span>Secure storage</span></div></div>
+  <div class="skill"><h4>AI</h4><div class="chips"><span>OpenAI API</span><span>Chatbots</span><span>Image generation</span><span>Document analysis</span></div></div>
+  <div class="skill"><h4>Platforms &amp; Release</h4><div class="chips"><span>Temenos Quantum/Kony</span><span>DBX</span><span>Infinity</span><span>Kotlin</span><span>Swift</span><span>Codemagic</span><span>Play Store</span><span>App Store</span></div></div>
+ </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+ <div class="eyebrow">Education</div>
+ <h2>Education &amp; certification</h2>
+ <div class="edu" style="margin-top:28px">
+  <div><b>BS Computer Science</b><span>University of Sindh, Hyderabad · 2017 – 2021</span></div>
+  <div><b>Intermediate (Pre-Engineering)</b><span>Bahria Foundation College, Hyderabad · 2015 – 2017</span></div>
+  <div><b>Advanced Mobile App Development</b><span>NAVTTC certification</span></div>
+ </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+ <div class="eyebrow">Contact</div>
+ <h2>Let's build something together.</h2>
+ <p class="sub">Hiring for a Flutter role or need a mobile banking, FinTech or AI app? I'd love to hear from you.</p>
+ <div class="cta">
+  <a class="btn primary" href="mailto:zunairimran19@gmail.com">zunairimran19@gmail.com</a>
+  <a class="btn ghost" href="https://linkedin.com/in/zunair-imran-897580140" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn ghost" href="https://github.com/Zunairshaikh19" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn ghost" href="assets/Zunair_Imran_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+ </div>
+</div></section>
+
+<footer>© <span id="y"></span> Zunair Imran · Built by hand and hosted on GitHub Pages</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const f=b.dataset.f;document.querySelectorAll('.proj').forEach(p=>p.style.display=(f==='all'||p.dataset.c===f)?'':'none');
+});
+const lb=document.getElementById('lb');
+document.querySelectorAll('.shots img').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');
+</script>
+</body>
+</html>
