@@ -17,8 +17,6 @@ build() { # id, repo, sdk, screenshot, title, description
   cp "$ROOT/tools/flutter_bootstrap.js" "$tmp/web/"
   sed -e "s|@TITLE@|$title|g" -e "s|@DESC@|$desc|g" -e "s|@REPO@|$repo|g" -e "s|@SHOT@|$shot|g" \
     "$ROOT/tools/app_index.html" > "$tmp/web/index.html"
-  # Fixes that are not in the app repository yet.
-  [ -f "$ROOT/tools/patches/$id.patch" ] && patch -s -d "$tmp" -p1 < "$ROOT/tools/patches/$id.patch"
   if [ "$id" = retail-banking ]; then
     cp "$ROOT/tools/main_demo_retail.dart" "$tmp/lib/main_demo.dart"; target=lib/main_demo.dart
   fi
