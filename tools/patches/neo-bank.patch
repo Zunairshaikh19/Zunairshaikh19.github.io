@@ -1,0 +1,105 @@
+diff --git a/lib/data/models/bank_card.dart b/lib/data/models/bank_card.dart
+index 9ebc270..5d25967 100644
+--- a/lib/data/models/bank_card.dart
++++ b/lib/data/models/bank_card.dart
+@@ -27,14 +27,14 @@ class BankCard {
+   final bool isVirtual;
+   final bool isFrozen;
+ 
+-  BankCard copyWith({bool? isFrozen}) => BankCard(
++  BankCard copyWith({bool? isFrozen, double? balance}) => BankCard(
+         id: id,
+         holder: holder,
+         last4: last4,
+         expiry: expiry,
+         network: network,
+         gradient: gradient,
+-        balance: balance,
++        balance: balance ?? this.balance,
+         spendLimit: spendLimit,
+         spentThisMonth: spentThisMonth,
+         isVirtual: isVirtual,
+diff --git a/lib/features/transfer/send_money_sheet.dart b/lib/features/transfer/send_money_sheet.dart
+index 7c6c4be..a06b9db 100644
+--- a/lib/features/transfer/send_money_sheet.dart
++++ b/lib/features/transfer/send_money_sheet.dart
+@@ -56,7 +56,9 @@ class _SendMoneySheetState extends State<SendMoneySheet> {
+   @override
+   Widget build(BuildContext context) {
+     final theme = Theme.of(context);
+-    final contacts = context.watch<DashboardController>().contacts;
++    final controller = context.watch<DashboardController>();
++    final contacts = controller.contacts;
++    final enough = _value <= controller.availableToSend;
+ 
+     return SafeArea(
+       child: AnimatedSwitcher(
+@@ -156,9 +158,12 @@ class _SendMoneySheetState extends State<SendMoneySheet> {
+                             borderRadius: BorderRadius.circular(16),
+                             onTap: () => _press(k),
+                             child: Center(
+-                              child: Text(k,
+-                                  style: theme.textTheme.headlineSmall
+-                                      ?.copyWith(fontWeight: FontWeight.w600)),
++                              child: k == '⌫'
++                                  ? const Icon(Icons.backspace_outlined)
++                                  : Text(k,
++                                      style: theme.textTheme.headlineSmall
++                                          ?.copyWith(
++                                              fontWeight: FontWeight.w600)),
+                             ),
+                           ),
+                       ],
+@@ -172,11 +177,14 @@ class _SendMoneySheetState extends State<SendMoneySheet> {
+                           shape: RoundedRectangleBorder(
+                               borderRadius: BorderRadius.circular(18)),
+                         ),
+-                        onPressed: _to != null && _value > 0 ? _send : null,
++                        onPressed:
++                            _to != null && _value > 0 && enough ? _send : null,
+                         child: Text(
+-                          _to == null
+-                              ? 'Choose a contact'
+-                              : 'Send to ${_to!.name}',
++                          !enough
++                              ? 'Not enough balance'
++                              : _to == null
++                                  ? 'Choose a contact'
++                                  : 'Send to ${_to!.name}',
+                           style: const TextStyle(
+                               fontWeight: FontWeight.w700, fontSize: 16),
+                         ),
+diff --git a/lib/state/dashboard_controller.dart b/lib/state/dashboard_controller.dart
+index b03531e..c7247e7 100644
+--- a/lib/state/dashboard_controller.dart
++++ b/lib/state/dashboard_controller.dart
+@@ -74,7 +74,8 @@ class DashboardController extends ChangeNotifier {
+     notifyListeners();
+   }
+ 
+-  /// Simulates sending money: adds a pending transfer to the top of the feed.
++  /// Simulates sending money: takes it from the first card and adds a
++  /// transfer to the top of the feed.
+   void sendMoney(Contact to, double amount) {
+     _transactions = [
+       Transaction(
+@@ -87,9 +88,19 @@ class DashboardController extends ChangeNotifier {
+       ),
+       ..._transactions,
+     ];
++    if (_cards.isNotEmpty) {
++      final main = _cards.first;
++      _cards = [
++        main.copyWith(balance: main.balance - amount),
++        ..._cards.skip(1),
++      ];
++    }
+     notifyListeners();
+   }
+ 
++  /// The most that can be sent: transfers are paid from the first card.
++  double get availableToSend => _cards.isEmpty ? 0 : _cards.first.balance;
++
+   double get totalBalance => _cards.fold(0, (sum, c) => sum + c.balance);
+ 
+   int get _rangeDays => _range == InsightRange.week ? 7 : 30;
