@@ -85,6 +85,7 @@ h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.03em;line-height:1.15;margi
 .shots img:nth-child(2){height:108%}
 .proj.wide .shots{height:340px}
 .proj.wide .shots img.desk{width:auto;max-width:none;flex:1.6;border-radius:12px 12px 0 0;object-fit:cover;object-position:left top}
+#packages .proj.wide .shots img{max-width:172px}
 .pbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
 .pbody h3{font-size:20px;letter-spacing:-.01em}
 .pbody p{color:var(--muted);font-size:15px;flex:1}
@@ -116,14 +117,14 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
  .live-apps{grid-template-columns:1fr}
  .links{display:none}
 }
-@media (max-width:560px){.skills,.edu{grid-template-columns:1fr}.shots{height:240px}.proj.wide .shots{height:240px}header.hero{padding-top:56px}}
+@media (max-width:560px){#packages .proj.wide .shots img:nth-child(4){display:none}.skills,.edu{grid-template-columns:1fr}.shots{height:240px}.proj.wide .shots{height:240px}header.hero{padding-top:56px}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
  <a href="#" class="logo">Zunair Imran<span>.</span></a>
- <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+ <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#packages">Packages</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
  <a class="btn primary sm" href="assets/Zunair_Imran_CV.pdf" target="_blank" rel="noopener">Download CV</a>
 </div></nav>
 
@@ -141,6 +142,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
    <div><b>5+ yrs</b><span>Mobile development</span></div>
    <div><b>1M+</b><span>Downloads on DIB alt</span></div>
    <div><b>9</b><span>Open-source apps</span></div>
+   <div><b>5</b><span>Flutter packages</span></div>
   </div>
  </div>
  <div class="phones">
@@ -303,6 +305,60 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
  </div>
 </div></section>
 
+<section id="packages"><div class="wrap">
+ <div class="eyebrow">Packages</div>
+ <h2>Reusable Flutter packages</h2>
+ <p class="sub">Building blocks for banking and wallet apps. All five are open source and install straight from GitHub.</p>
+ <div class="projects">
+
+  <article class="proj wide">
+   <div class="shots"><img src="assets/shots/brandkit-1.webp" alt="Zaytoon demo brand"><img src="assets/shots/brandkit-2.webp" alt="Pebble demo brand"><img src="assets/shots/brandkit-3.webp" alt="Orbit demo brand"><img src="assets/shots/brandkit-4.webp" alt="OB demo brand"></div>
+   <div class="pbody"><h3>brand_kit: White-Label Theming</h3>
+    <p>One JSON file gives each brand its own colours, fonts, shapes, logos and features. Brands can be switched while the app runs, and mistakes in the file are reported with their exact path.</p>
+    <div class="chips"><span>Flutter</span><span>Material 3</span><span>White-label</span><span>Dark mode</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/brand_kit" target="_blank" rel="noopener">View package</a></div>
+   </div>
+  </article>
+
+  <article class="proj">
+   <div class="shots"><img src="assets/shots/paymentqr-1.webp" alt="Creating a payment QR code"><img src="assets/shots/paymentqr-2.webp" alt="A changed amount caught by the checksum"><img src="assets/shots/paymentqr-3.webp" alt="Every mistake in a broken code listed"></div>
+   <div class="pbody"><h3>payment_qr_toolkit: Payment QR Codes</h3>
+    <p>Create, read and validate the EMVCo merchant QR codes used by banks and wallets. Lists every problem in a code, with the field and the clause of the specification.</p>
+    <div class="chips"><span>Flutter</span><span>EMVCo</span><span>QR</span><span>Validation</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/payment_qr_toolkit" target="_blank" rel="noopener">View package</a></div>
+   </div>
+  </article>
+
+  <article class="proj">
+   <div class="shots"><img src="assets/shots/txlist-1.webp" alt="Transaction list in light mode"><img src="assets/shots/txlist-2.webp" alt="Transaction list in dark mode"><img src="assets/shots/txlist-3.webp" alt="Filter sheet"></div>
+   <div class="pbody"><h3>transaction_list_view: Transaction History</h3>
+    <p>A ready-made history list with pinned day headers and totals, search, filters, infinite scroll, and loading, empty and error states.</p>
+    <div class="chips"><span>Flutter</span><span>Pagination</span><span>RTL</span><span>Accessibility</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/transaction_list_view" target="_blank" rel="noopener">View package</a></div>
+   </div>
+  </article>
+
+  <article class="proj">
+   <div class="shots"><img src="assets/shots/receipt-1.webp" alt="Classic receipt"><img src="assets/shots/receipt-2.webp" alt="Ticket receipt"><img src="assets/shots/receipt-3.webp" alt="Receipt in Urdu"></div>
+   <div class="pbody"><h3>transaction_receipt: Receipt Maker</h3>
+    <p>Turns a transaction into a branded receipt as a widget, an image or a PDF. Three layouts, with labels in English, Urdu and Arabic.</p>
+    <div class="chips"><span>Flutter</span><span>PDF</span><span>PNG</span><span>RTL</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/transaction_receipt" target="_blank" rel="noopener">View package</a></div>
+   </div>
+  </article>
+
+  <article class="proj">
+   <div class="shots"><img src="assets/shots/sessionguard-1.webp" alt="Half-filled transfer form"><img src="assets/shots/sessionguard-2.webp" alt="Countdown before the app locks"><img src="assets/shots/sessionguard-3.webp" alt="PIN lock screen"></div>
+   <div class="pbody"><h3>session_guard: Inactivity Timeout</h3>
+    <p>Warns with a countdown, locks the app in place, and brings users back to the same screen with half-filled forms intact. Waits while a payment is being sent.</p>
+    <div class="chips"><span>Flutter</span><span>Security</span><span>Session</span><span>App lock</span></div>
+    <div class="pfoot"><a class="btn ghost sm" href="https://github.com/Zunairshaikh19/session_guard" target="_blank" rel="noopener">View package</a></div>
+   </div>
+  </article>
+
+ </div>
+</div></section>
+
 <section id="skills"><div class="wrap">
  <div class="eyebrow">Skills</div>
  <h2>Tools I work with</h2>
@@ -346,7 +402,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 document.getElementById('y').textContent=new Date().getFullYear();
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
- const f=b.dataset.f;document.querySelectorAll('.proj').forEach(p=>p.style.display=(f==='all'||p.dataset.c===f)?'':'none');
+ const f=b.dataset.f;document.querySelectorAll('#projects .proj').forEach(p=>p.style.display=(f==='all'||p.dataset.c===f)?'':'none');
 });
 const lb=document.getElementById('lb');
 document.querySelectorAll('.shots img').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')});
