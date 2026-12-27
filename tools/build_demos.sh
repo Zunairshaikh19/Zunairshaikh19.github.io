@@ -24,7 +24,13 @@ build() { # id, repo, sdk, screenshot, title, description
   fi
   (cd "$tmp" && "$sdk/bin/flutter" build web --release --no-source-maps --base-href "/demos/$id/" -t "$target")
   local out=$tmp/build/web
-  # CanvasKit comes from Google's CDN; the rest is not used by the demos.
+  # CanvasKit is served from this site, one shared copy per Flutter version.
+  local rev; rev=$(grep -o '"engineRevision":"[a-f0-9]*"' "$out/flutter_bootstrap.js" | cut -d'"' -f4)
+  mkdir -p "$ROOT/demos/canvaskit/$rev/chromium"
+  cp "$out"/canvaskit/canvaskit.{js,wasm} "$ROOT/demos/canvaskit/$rev/"
+  cp "$out"/canvaskit/chromium/canvaskit.{js,wasm} "$ROOT/demos/canvaskit/$rev/chromium/"
+  sed -i "s|@CANVASKIT@|/demos/canvaskit/$rev/|" "$out/flutter_bootstrap.js"
+  # The rest is not used by the demos.
   rm -rf "$out"/{canvaskit,icons,manifest.json,favicon.png,flutter.js,flutter.js.map,flutter_service_worker.js,version.json}
   rm -rf "${ROOT:?}/demos/$id"; cp -r "$out" "$ROOT/demos/$id"; rm -rf "$tmp"
   echo "built demos/$id"

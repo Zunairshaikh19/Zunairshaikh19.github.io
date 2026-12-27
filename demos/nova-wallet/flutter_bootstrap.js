@@ -9,4 +9,4 @@ if (!window._flutter) {
 _flutter.buildConfig = {"engineRevision":"cb4b5fff73850b2e42bd4de7cb9a4310a78ac40d","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}]};
 
 // No service worker: a returning visitor should always get the latest build.
-_flutter.loader.load();
+_flutter.loader.load({config: {canvasKitBaseUrl: '/demos/canvaskit/cb4b5fff73850b2e42bd4de7cb9a4310a78ac40d/'}});
